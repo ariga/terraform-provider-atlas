@@ -183,6 +183,7 @@ func TestAccInvalidSchemaReturnsError(t *testing.T) {
 }
 
 func TestEmptyHCL(t *testing.T) {
+	t.Parallel()
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
@@ -598,6 +599,7 @@ table "orders" {
 }
 
 func TestAccSchemaResource_AtlasHCL_Variables(t *testing.T) {
+	t.Parallel()
 	url := tmpDB(t)
 	devURL := "sqlite://file.db?mode=memory"
 	config := fmt.Sprintf(`
@@ -672,6 +674,7 @@ resource "atlas_schema" "example" {
 }
 
 func TestLintPolicy(t *testing.T) {
+	t.Parallel()
 	url := tmpDB(t)
 	cli, err := sqlclient.Open(context.Background(), url)
 	if err != nil {
@@ -796,6 +799,7 @@ resource "atlas_schema" "example" {
 // TestLintPolicy_AtlasHCL tests scenarios when specifying lint policy in the "atlas.hcl".
 // Expect `auto_approve` flag will be set to false when `lint.review` is specified in the config.
 func TestLintPolicy_AtlasHCL(t *testing.T) {
+	t.Parallel()
 	url := tmpDB(t)
 	cli, err := sqlclient.Open(context.Background(), url)
 	if err != nil {
@@ -943,6 +947,7 @@ resource "atlas_schema" "example" {
 }
 
 func TestAccPlanDoesNotModifyDatabase(t *testing.T) {
+	t.Parallel()
 	cloud := tmpCloud(t)
 	cloud.AddSchema("test", `schema "test" {}`)
 	server := cloud.Start(t, "test token")
@@ -1007,6 +1012,7 @@ resource "atlas_schema" "example" {
 }
 
 func TestApprovalFlow(t *testing.T) {
+	t.Parallel()
 	url := tmpDB(t)
 	cloud := tmpCloud(t)
 	cloud.AddSchema("test", `schema "main" {}`)
@@ -1160,6 +1166,7 @@ func TestApprovalFlow(t *testing.T) {
 }
 
 func TestAccNoPerpetualDiff_UserPassword(t *testing.T) {
+	t.Parallel()
 	pgdb := atlasDocker(t, "docker://postgres/18", fmt.Sprintf("usr-password-%d", time.Now().UnixNano()))
 	tests := []struct {
 		name     string

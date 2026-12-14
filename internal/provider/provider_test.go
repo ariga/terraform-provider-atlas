@@ -18,8 +18,14 @@ import (
 // acceptance testing. The factory function will be invoked for every Terraform
 // CLI command executed to create a provider server to which the CLI can
 // reattach.
+//
+// A new provider instance is created on every call, as it would be for a real
+// provider process. Configure stores its data on the instance, so sharing one
+// instance would leak configuration between tests that run in parallel.
 var testAccProtoV6ProviderFactories = map[string]func() (tfprotov6.ProviderServer, error){
-	"atlas": providerserver.NewProtocol6WithError(provider.New("registry.terraform.io/ariga/atlas", "0.0.0-test", "")()),
+	"atlas": func() (tfprotov6.ProviderServer, error) {
+		return providerserver.NewProtocol6WithError(provider.New("registry.terraform.io/ariga/atlas", "0.0.0-test", "")())()
+	},
 }
 
 func testAccPreCheck(t *testing.T) {

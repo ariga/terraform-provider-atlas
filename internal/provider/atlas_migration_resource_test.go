@@ -23,11 +23,12 @@ import (
 )
 
 func TestAccMigrationResource(t *testing.T) {
+	t.Parallel()
 	var (
-		schema1 = "test_1"
-		schema2 = "test_2"
-		schema3 = "test_3"
-		schema4 = "test_4"
+		schema1 = "mig_res_1"
+		schema2 = "mig_res_2"
+		schema3 = "mig_res_3"
+		schema4 = "mig_res_4"
 	)
 	tempSchemas(t, mysqlURL, schema1, schema2, schema3, schema4)
 	tempSchemas(t, mysqlDevURL, schema1, schema2, schema3, schema4)
@@ -390,7 +391,8 @@ HCL
 }
 
 func TestAccMigrationResource_WithLatestVersion(t *testing.T) {
-	schema := "test_1"
+	t.Parallel()
+	schema := "mig_latest"
 	tempSchemas(t, mysqlURL, schema)
 	tempSchemas(t, mysqlDevURL, schema)
 
@@ -530,7 +532,8 @@ func TestAccMigrationResource_WithLatestVersion(t *testing.T) {
 }
 
 func TestAccMigrationResource_NoLongerExists(t *testing.T) {
-	schema := "test_1"
+	t.Parallel()
+	schema := "mig_no_longer_exists"
 	c := tempSchemas(t, mysqlURL, schema)
 	config := fmt.Sprintf(`
 	data "atlas_migration" "hello" {
@@ -600,6 +603,7 @@ func TestAccMigrationResource_Dirty(t *testing.T) {
 }
 
 func TestAccMigrationResource_AtlasURL(t *testing.T) {
+	t.Parallel()
 	var (
 		dir   = migrate.MemDir{}
 		dbURL = fmt.Sprintf("sqlite://%s?_fk=true", filepath.Join(t.TempDir(), "sqlite.db"))
@@ -701,6 +705,7 @@ HCL
 }
 
 func TestAccMigrationResource_AtlasURL_WithTag(t *testing.T) {
+	t.Parallel()
 	var (
 		byTag  = make(map[string]migrate.Dir)
 		dbURL  = fmt.Sprintf("sqlite://%s?_fk=true", filepath.Join(t.TempDir(), "sqlite.db"))
@@ -868,6 +873,7 @@ HCL
 }
 
 func TestAccMigrationResource_RequireApproval(t *testing.T) {
+	t.Parallel()
 	type (
 		DeploymentApprovalsStatus string
 		MigFile                   struct {
