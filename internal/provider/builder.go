@@ -19,7 +19,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/zclconf/go-cty/cty"
 
-	atlas "ariga.io/atlas-go-sdk/atlasexec"
+	atlas "ariga.io/atlas/atlasexec"
 )
 
 type (
@@ -77,10 +77,7 @@ func (c *projectConfig) AsFile() (*hclwrite.File, error) {
 		return nil, diags
 	}
 	if err := mergeEnvBlock(dst.Body(), c.Env.AsBlock(), c.EnvName); err != nil {
-		return nil, fmt.Errorf(`%w:
-
-%s
-`, err, c.Config)
+		return nil, fmt.Errorf("%w:\n\n%s", err, c.Config)
 	}
 	return dst, nil
 }

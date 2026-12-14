@@ -28,7 +28,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
-	atlas "ariga.io/atlas-go-sdk/atlasexec"
+	atlas "ariga.io/atlas/atlasexec"
 	"ariga.io/atlas/sql/migrate"
 )
 
@@ -596,11 +596,11 @@ func (r *MigrationResource) buildStatus(ctx context.Context, data *MigrationReso
 		return
 	}
 	current := types.StringNull()
-	if !(report.Status == "PENDING" && report.Current == noMigration) {
+	if report.Status != "PENDING" || report.Current != noMigration {
 		current = types.StringValue(report.Current)
 	}
 	next := types.StringNull()
-	if !(report.Status == "OK" && report.Next == latestVersion) {
+	if report.Status != "OK" || report.Next != latestVersion {
 		next = types.StringValue(report.Next)
 	}
 	latest := types.StringNull()
