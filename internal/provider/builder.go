@@ -77,10 +77,7 @@ func (c *projectConfig) AsFile() (*hclwrite.File, error) {
 		return nil, diags
 	}
 	if err := mergeEnvBlock(dst.Body(), c.Env.AsBlock(), c.EnvName); err != nil {
-		return nil, fmt.Errorf(`%w:
-
-%s
-`, err, c.Config)
+		return nil, fmt.Errorf("%w:\n\n%s", err, c.Config)
 	}
 	return dst, nil
 }

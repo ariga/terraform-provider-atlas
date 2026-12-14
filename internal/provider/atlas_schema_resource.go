@@ -23,7 +23,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
-	"ariga.io/atlas/atlasexec"
 	atlas "ariga.io/atlas/atlasexec"
 )
 
@@ -627,7 +626,7 @@ func (r *AtlasSchemaResource) reviewSchema(ctx context.Context, data *AtlasSchem
 		// This is to ensure that the schema is in sync with the Atlas Cloud.
 		// And the schema is available for the Atlas CLI (on local machine)
 		// to modify or approve the changes.
-		tag, err := w.Exec.SchemaInspect(ctx, &atlasexec.SchemaInspectParams{
+		tag, err := w.Exec.SchemaInspect(ctx, &atlas.SchemaInspectParams{
 			Env:    w.Project.EnvName,
 			Vars:   w.Project.Vars,
 			URL:    targetURL,
@@ -636,7 +635,7 @@ func (r *AtlasSchemaResource) reviewSchema(ctx context.Context, data *AtlasSchem
 		if err != nil {
 			return nil, fmt.Errorf("unable to inspect schema, got error: %w", err)
 		}
-		state, err := w.Exec.SchemaPush(ctx, &atlasexec.SchemaPushParams{
+		state, err := w.Exec.SchemaPush(ctx, &atlas.SchemaPushParams{
 			Env:  w.Project.EnvName,
 			Vars: w.Project.Vars,
 			Name: path.Join(repoURL.Host, repoURL.Path),
