@@ -604,6 +604,7 @@ func TestAccMigrationResource_Dirty(t *testing.T) {
 
 func TestAccMigrationResource_AtlasURL(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	var (
 		dir   = migrate.MemDir{}
 		dbURL = fmt.Sprintf("sqlite://%s?_fk=true", filepath.Join(t.TempDir(), "sqlite.db"))
@@ -706,6 +707,7 @@ HCL
 
 func TestAccMigrationResource_AtlasURL_WithTag(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	var (
 		byTag  = make(map[string]migrate.Dir)
 		dbURL  = fmt.Sprintf("sqlite://%s?_fk=true", filepath.Join(t.TempDir(), "sqlite.db"))
@@ -874,6 +876,7 @@ HCL
 
 func TestAccMigrationResource_RequireApproval(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	type (
 		DeploymentApprovalsStatus string
 		MigFile                   struct {

@@ -600,6 +600,7 @@ table "orders" {
 
 func TestAccSchemaResource_AtlasHCL_Variables(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	url := tmpDB(t)
 	devURL := "sqlite://file.db?mode=memory"
 	config := fmt.Sprintf(`
@@ -675,6 +676,7 @@ resource "atlas_schema" "example" {
 
 func TestLintPolicy(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	url := tmpDB(t)
 	cli, err := sqlclient.Open(context.Background(), url)
 	if err != nil {
@@ -800,6 +802,7 @@ resource "atlas_schema" "example" {
 // Expect `auto_approve` flag will be set to false when `lint.review` is specified in the config.
 func TestLintPolicy_AtlasHCL(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	url := tmpDB(t)
 	cli, err := sqlclient.Open(context.Background(), url)
 	if err != nil {
@@ -948,6 +951,7 @@ resource "atlas_schema" "example" {
 
 func TestAccPlanDoesNotModifyDatabase(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	cloud := tmpCloud(t)
 	cloud.AddSchema("test", `schema "test" {}`)
 	server := cloud.Start(t, "test token")
@@ -1013,6 +1017,7 @@ resource "atlas_schema" "example" {
 
 func TestApprovalFlow(t *testing.T) {
 	t.Parallel()
+	lockSQLite(t)
 	url := tmpDB(t)
 	cloud := tmpCloud(t)
 	cloud.AddSchema("test", `schema "main" {}`)
@@ -1270,6 +1275,23 @@ func atlasDocker(t *testing.T, dockerURL, name string) string {
 		}
 	})
 	return strings.TrimSpace(string(out))
+}
+
+// sqliteMu serializes the tests that apply changes to SQLite databases, while
+// letting them run in parallel with the other tests.
+//
+// Atlas takes a lock file in os.TempDir before applying changes to SQLite, and
+// it names the file after the database only for "file:" DSNs. The provider
+// turns every SQLite URL into a plain path (see absoluteSqliteURL), so all
+// SQLite databases share one lock, and Atlas fails right away when it is taken:
+// `sql/sqlite: lock on "atlas_migrate_execute" already taken`.
+var sqliteMu sync.Mutex
+
+// lockSQLite holds sqliteMu until the test and its cleanups finish.
+func lockSQLite(t *testing.T) {
+	t.Helper()
+	sqliteMu.Lock()
+	t.Cleanup(sqliteMu.Unlock)
 }
 
 // New temporary sqlite database for testing.
