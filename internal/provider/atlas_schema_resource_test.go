@@ -24,7 +24,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"ariga.io/ariga/terraform-provider-atlas/internal/provider"
-	atlas "ariga.io/atlas-go-sdk/atlasexec"
+	atlas "ariga.io/atlas/atlasexec"
 )
 
 const (

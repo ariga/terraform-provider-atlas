@@ -21,7 +21,7 @@ import (
 	"golang.org/x/mod/semver"
 
 	"ariga.io/ariga/terraform-provider-atlas/internal/vercheck"
-	atlas "ariga.io/atlas-go-sdk/atlasexec"
+	atlas "ariga.io/atlas/atlasexec"
 )
 
 type (

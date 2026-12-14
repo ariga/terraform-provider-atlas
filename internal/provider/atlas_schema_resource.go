@@ -23,8 +23,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
-	"ariga.io/atlas-go-sdk/atlasexec"
-	atlas "ariga.io/atlas-go-sdk/atlasexec"
+	"ariga.io/atlas/atlasexec"
+	atlas "ariga.io/atlas/atlasexec"
 )
 
 type (
