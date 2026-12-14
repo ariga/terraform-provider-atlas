@@ -728,7 +728,7 @@ resource "atlas_schema" "example" {
 				Destroy: false,
 				// ignore non-normalized schema
 				ExpectNonEmptyPlan: true,
-				ExpectError:        regexp.MustCompile("Conditional approval, enabled when review policy is set to WARNING or ERROR"),
+				ExpectError:        regexp.MustCompile("Use conditional approval, enabled when review policy is set to WARNING or ERROR"),
 			},
 		},
 	})
@@ -863,7 +863,7 @@ resource "atlas_schema" "example" {
 				Destroy: false,
 				// ignore non-normalized schema
 				ExpectNonEmptyPlan: true,
-				ExpectError:        regexp.MustCompile("Conditional approval, enabled when review policy is set to WARNING or ERROR"),
+				ExpectError:        regexp.MustCompile("Use conditional approval, enabled when review policy is set to WARNING or ERROR"),
 			},
 		},
 	})
@@ -1160,16 +1160,6 @@ func TestApprovalFlow(t *testing.T) {
 }
 
 func TestAccNoPerpetualDiff_UserPassword(t *testing.T) {
-	if token, ok := os.LookupEnv("ATLAS_TOKEN"); ok {
-		if err := os.Unsetenv("ATLAS_TOKEN"); err != nil {
-			t.Fatal(err)
-		}
-		t.Cleanup(func() {
-			if err := os.Setenv("ATLAS_TOKEN", token); err != nil {
-				t.Fatal(err)
-			}
-		})
-	}
 	pgdb := atlasDocker(t, "docker://postgres/18", fmt.Sprintf("usr-password-%d", time.Now().UnixNano()))
 	tests := []struct {
 		name     string
