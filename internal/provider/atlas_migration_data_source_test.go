@@ -151,6 +151,7 @@ HCL
 }
 
 func TestAccMigrationDataSource_AtlasURL(t *testing.T) {
+	t.Parallel()
 	var (
 		dir   = migrate.MemDir{}
 		dbURL = fmt.Sprintf("sqlite://%s?_fk=true", filepath.Join(t.TempDir(), "sqlite.db"))
@@ -263,7 +264,8 @@ HCL
 }
 
 func TestAccMigrationDataSource_Exclude(t *testing.T) {
-	schema := "test"
+	t.Parallel()
+	schema := "mig_ds_exclude"
 	tempSchemas(t, mysqlURL, schema)
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
@@ -289,7 +291,8 @@ func TestAccMigrationDataSource_Exclude(t *testing.T) {
 }
 
 func TestAccMigrationDataSource_Include(t *testing.T) {
-	schema := "test"
+	t.Parallel()
+	schema := "mig_ds_include"
 	tempSchemas(t, mysqlURL, schema)
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
